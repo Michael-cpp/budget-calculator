@@ -115,14 +115,3 @@ class PurchaseGateway
 		return $stmt->rowCount();
 	}
 }
-
-
-
-
-
-
-
-
-
-
-

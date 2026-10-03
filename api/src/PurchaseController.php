@@ -107,8 +107,11 @@ class PurchaseController
 	): array {
 		$errors = [];
 
-		if ($is_new && empty($data["description"])) {
-			$errors[] = "description is required";
+		if ($is_new || array_key_exists("description", $data)) {
+			$description = $data["description"] ?? null;
+			if (!is_string($description) || trim($description) === "") {
+				$errors[] = "description is required";
+			}
 		}
 
 		if (array_key_exists("price", $data)) {
@@ -117,27 +120,18 @@ class PurchaseController
 			}
 		}
 
-		if (array_key_exists("buyer", $data)) {
-			if (filter_var($data["buyer"], FILTER_VALIDATE_INT) === false) {
-				$errors[] = "buyer must be an integer";
+		if ($is_new || array_key_exists("buyer", $data)) {
+			if (filter_var($data["buyer"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1, "max_range" => 2]]) === false) {
+				$errors[] = "buyer must be 1 or 2";
 			}
 		}
 
-		if (array_key_exists("owner", $data)) {
-			if (filter_var($data["owner"], FILTER_VALIDATE_INT) === false) {
-				$errors[] = "owner must be an integer";
+		if ($is_new || array_key_exists("owner", $data)) {
+			if (filter_var($data["owner"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1, "max_range" => 3]]) === false) {
+				$errors[] = "owner must be 1, 2 or 3";
 			}
 		}
 
 		return $errors;
 	}
 }
-
-
-
-
-
-
-
-
-

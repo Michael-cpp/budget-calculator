@@ -11,8 +11,6 @@ set_exception_handler("ErrorHandler::handleException");
 
 header("Content-type: application/json; charset=UTF-8");
 
-$parts = explode("/", $_SERVER["REQUEST_URI"]);
-
 if (!array_key_exists('entity', $_GET) || empty($_GET['entity']) || $_GET['entity'] != 'purchase') {
     http_response_code(404);
     exit;
@@ -27,16 +25,3 @@ $gateway = new PurchaseGateway($database);
 $controller = new PurchaseController($gateway);
 
 $controller->processRequest($_SERVER["REQUEST_METHOD"], $id);
-
-
-
-
-
-
-
-
-
-
-
-
-

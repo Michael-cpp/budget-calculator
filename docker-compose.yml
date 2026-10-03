@@ -24,11 +24,10 @@ services:
         ipv4_address: 172.84.24.12
 
   mysql:
-    image: mysql:latest
-    command: --init-file /data/application/init.sql
+    image: mysql:26.7
     volumes:
       - './db/mysql_data:/var/lib/mysql'
-      - './db/init.sql:/data/application/init.sql'
+      - './db/init.sql:/docker-entrypoint-initdb.d/init.sql'
     environment:
       - MYSQL_ROOT_PASSWORD=root
       - TZ=Asia/Muscat
@@ -38,6 +37,8 @@ services:
 
   nginx:
     image: nginx:latest
+    depends_on:
+      - php
     volumes:
       - './api:/var/www/html'
       - './nginx/conf.d:/etc/nginx/conf.d'

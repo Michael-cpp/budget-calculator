@@ -20,12 +20,3 @@ class Database
 		]);
 	}
 }
-
-
-
-
-
-
-
-
-

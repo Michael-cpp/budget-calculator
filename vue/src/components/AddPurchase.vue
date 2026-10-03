@@ -14,6 +14,7 @@
     </div>
     <div class="form-control">
       <select name="buyer" v-model="buyer">
+        <option disabled value="">Buyer</option>
         <option v-for="option in buyer_list" :value="option.value">
           {{ option.text }}
         </option>
@@ -21,6 +22,7 @@
     </div>
     <div class="form-control">
       <select name="owner" v-model="owner">
+        <option disabled value="">Owner</option>
         <option v-for="option in owner_list" :value="option.value">
           {{ option.text }}
         </option>
@@ -33,32 +35,24 @@
 </template>
 
 <script>
-import Button from '../components/Button.vue'
+import { PEOPLE, BOTH } from '../people.js'
+
+const peopleOptions = Object.entries(PEOPLE).map(([id, name]) => ({ text: name, value: id }));
+
 export default {
   name: "Addpurchase",
-  components: {
-    Button,
-  },
   data() {
     return {
       description: '',
       price_1: '',
       price_2: '',
-      buyer: 0,
-      owner: 0,
-      date_create : 0,
+      buyer: '',
+      owner: '',
 
-      buyer_list: [
-        { text: 'Buyer', value: '0' },
-        { text: 'Person 1', value: '1' },
-        { text: 'Person 2', value: '2' },
-      ],
-      owner_selected: 0,
+      buyer_list: peopleOptions,
       owner_list: [
-        { text: 'Owner', value: '0' },
-        { text: 'Person 1', value: '1' },
-        { text: 'Person 2', value: '2' },
-        { text: 'Both', value: '3' },
+        ...peopleOptions,
+        { text: 'Both', value: String(BOTH) },
       ],
     }
   },
@@ -67,7 +61,7 @@ export default {
       e.preventDefault();
 
       let description = this.description.trim().toLowerCase();
-      if (!this.description) {
+      if (!description) {
         alert('Please fill out all required fields');
         return;
       }
@@ -100,9 +94,11 @@ export default {
       this.description = '';
       this.price_1 = '';
       this.price_2 = '';
-      this.buyer = 0;
-      this.owner = 0;
-      this.date_create = 0;
+      this.buyer = '';
+      this.owner = '';
+      this.focus();
+    },
+    focus() {
       this.$refs.description.focus();
     }
   }

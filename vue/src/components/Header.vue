@@ -16,9 +16,8 @@ import Button from '../components/Button.vue'
 export default {
   name: 'Header',
   props: {
-    title: String,
     showAddPurchase: Boolean,
-    totalBudget: 0,
+    totalBudget: Number,
   },
   components: {
     Button,
