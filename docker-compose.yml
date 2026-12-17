@@ -10,7 +10,7 @@ services:
         ipv4_address: 172.84.24.11
 
   vue:
-    image: node:latest
+    image: node:26
     working_dir: /app
     volumes:
       - "./vue/public:/app/public"
@@ -28,7 +28,7 @@ services:
         ipv4_address: 172.84.24.12
 
   mysql:
-    image: mysql:26.7
+    image: mysql:9.7
     volumes:
       - './db/mysql_data:/var/lib/mysql'
       - './db/init.sql:/docker-entrypoint-initdb.d/init.sql'
@@ -40,7 +40,7 @@ services:
         ipv4_address: 172.84.24.13
 
   nginx:
-    image: nginx:latest
+    image: nginx:1.30
     depends_on:
       - php
     volumes:
