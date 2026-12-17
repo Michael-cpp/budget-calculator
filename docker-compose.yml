@@ -19,6 +19,10 @@ services:
       - "./vue/package.json:/app/package.json"
       - "./vue/vite.config.js:/app/vite.config.js"
     command: sh -c "npm install && npm run serve"
+    environment:
+      # Set in .env next to this file; see .env.example.
+      - VITE_PERSON_1_NAME=${PERSON_1_NAME:-Person 1}
+      - VITE_PERSON_2_NAME=${PERSON_2_NAME:-Person 2}
     networks:
       budget-calculator-network:
         ipv4_address: 172.84.24.12
